@@ -204,7 +204,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 529167474
+  GlobalObjectIdHash: 3902609898
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -293,6 +293,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MaterialManager
   _materialCollection: {fileID: 11400000, guid: 8aca4cbf14b59b2418dfa197a724acec, type: 2}
+  _colorPalette: {fileID: 11400000, guid: 25e01dcb213aeee4590d75e1c7c08edb, type: 2}
 --- !u!1 &6631006054865737482
 GameObject:
   m_ObjectHideFlags: 0

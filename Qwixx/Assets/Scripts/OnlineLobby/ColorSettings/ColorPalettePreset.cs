@@ -1,11 +1,15 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class ColorPalettePreset : MonoBehaviour
 {
     [SerializeField]
     private GameObject _colorImagePrefab = null;
 
+    [SerializeField]
+    private Button _selectButton = null;
 
+    ColorPalette _colorPalette = null;
 
     private void Start()
     {
@@ -13,15 +17,24 @@ public class ColorPalettePreset : MonoBehaviour
         {
             Debug.LogError("No color image prefab was asigned");
         }
+
+        if(_selectButton == null)
+        {
+            Debug.LogError("No select button was asigned");
+        }
+
+        _selectButton.onClick.AddListener(SelectButtonClicked);
     }
 
     public void SetColorPalette(ColorPalette palette)
     {
+        _colorPalette = palette;
         CreateColor(palette.ColorDefault);
         CreateColor(palette.Color4);
         CreateColor(palette.Color3);
         CreateColor(palette.Color2);
         CreateColor(palette.Color1);
+        CreateColor(palette.Color0);
     }
 
     private void CreateColor(Color color)
@@ -34,5 +47,10 @@ public class ColorPalettePreset : MonoBehaviour
             return;
         }
         colorImageScript.SetColor(color);
+    }
+
+    private void SelectButtonClicked()
+    {
+        MaterialManager.Instance.SetColorPalette(_colorPalette);
     }
 }

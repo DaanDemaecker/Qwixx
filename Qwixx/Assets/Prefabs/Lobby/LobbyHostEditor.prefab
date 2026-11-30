@@ -778,7 +778,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ColorSettings
   _colorPalettes:
   - {fileID: 11400000, guid: 25e01dcb213aeee4590d75e1c7c08edb, type: 2}
-  _colorPresetPrefab: {fileID: 5416872161814311566, guid: 8c17ee2fd52ac0c42a0bbec98854ca40, type: 3}
+  - {fileID: 11400000, guid: 49e79e4691dda0446826b7f33a246026, type: 2}
+  _colorPresetPrefab: {fileID: 5416872161814311566, guid: a7c95b2e6682aeb42b3dc76f1952ae4d, type: 3}
   _colorPresetsParent: {fileID: 3750496347115720357}
   _gridScaler: {fileID: 8827247147606854015}
 --- !u!1 &8167561355786707856
