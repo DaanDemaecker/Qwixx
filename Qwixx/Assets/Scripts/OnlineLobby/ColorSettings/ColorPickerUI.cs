@@ -92,4 +92,15 @@ public class ColorPickerUI : MonoBehaviour
 
         ColorChangedEvent.Invoke(_currentColor);
     }
+
+    public void Activate(Color color)
+    {
+        ColorChangedEvent.RemoveAllListeners();
+        gameObject.SetActive(true);
+
+        Color.RGBToHSV(color, out _hue, out _saturation, out _value);
+        _hueSlider.SetHue(_hue);
+        _colorSquare.SetColor(color);
+        SetColor();
+    }
 }

@@ -52,6 +52,11 @@ public class ColorSliderUI : MonoBehaviour
         
     }
 
+    public void SetHue(float value)
+    {
+        _slider.value = value;
+    }
+
     private void OnUpdateValue(float value)
     {
         Color color = Color.HSVToRGB(value, 1, 1);

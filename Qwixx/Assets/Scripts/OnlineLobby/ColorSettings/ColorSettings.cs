@@ -10,10 +10,16 @@ public class ColorSettings : MonoBehaviour
     private GameObject _colorPresetPrefab = null;
 
     [SerializeField]
+    private GameObject _customPresetPrefab = null;
+
+    [SerializeField]
     private GameObject _colorPresetsParent = null;
 
     [SerializeField]
     private UiGridScaler _gridScaler = null;
+
+    [SerializeField]
+    private ColorPickerUI _colorPickerUI = null;
 
     private void Start()
     {
@@ -55,6 +61,21 @@ public class ColorSettings : MonoBehaviour
             presetScript.SetColorPalette(palette);
 
             _gridScaler.RowAmount = _colorPresetsParent.transform.childCount;
+        }
+
+        if(_customPresetPrefab != null)
+        {
+            var customPreset = Instantiate(_customPresetPrefab, _colorPresetsParent.transform);
+            _gridScaler.RowAmount = _colorPresetsParent.transform.childCount;
+
+            if(customPreset.TryGetComponent<ColorPaletteCustomPreset>(out var customPresetScript))
+            {
+                customPresetScript.SetColorPicker(_colorPickerUI);
+            }
+            else
+            {
+                Debug.LogError("Custom preset prefab has no ColorPaletteCustomPreset script attached");
+            }
         }
     }
 }

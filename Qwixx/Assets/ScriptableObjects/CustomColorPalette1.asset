@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2bd3605be905cc54a94f94ccc72837ab, type: 3}
+  m_Name: CustomColorPalette1
+  m_EditorClassIdentifier: Assembly-CSharp::ColorPalette
+  Color0: {r: 1, g: 1, b: 1, a: 1}
+  Color1: {r: 0.62352943, g: 0.2901961, b: 0.5882353, a: 1}
+  Color2: {r: 0.8627451, g: 0.8039216, b: 0.49019608, a: 1}
+  Color3: {r: 0.2, g: 0.45882353, b: 0.21960784, a: 1}
+  Color4: {r: 0.18039216, g: 0.14509805, b: 0.52156866, a: 1}
+  ColorDefault: {r: 0.5, g: 0.5, b: 0.5, a: 1}

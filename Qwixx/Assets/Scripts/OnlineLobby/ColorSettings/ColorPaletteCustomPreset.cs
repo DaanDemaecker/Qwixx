@@ -1,0 +1,104 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class ColorPaletteCustomPreset : MonoBehaviour
+{
+    [SerializeField]
+    private GameObject _colorImagePrefab = null;
+
+    [SerializeField]
+    private Button _selectButton = null;
+
+    ColorPalette _colorPalette;
+
+    private ColorPickerUI _colorPicker = null;
+
+    private Dictionary<DiceColor, ColorPaletteCustomPresetImage> _colorImages = new Dictionary<DiceColor, ColorPaletteCustomPresetImage>();
+
+    private void Start()
+    {
+        if (_colorImagePrefab == null)
+        {
+            Debug.LogError("No color image prefab was asigned");
+        }
+
+        if(_selectButton == null)
+        {
+            Debug.LogError("No select button was asigned");
+        }
+
+        _colorPalette = ScriptableObject.CreateInstance<ColorPalette>();
+
+        _selectButton.onClick.AddListener(SelectButtonClicked);
+    }
+
+    public void SetColorPicker(ColorPickerUI colorPicker)
+    {
+        _colorPicker = colorPicker;
+
+        SetupColorPalette();
+    }
+
+    private void SetupColorPalette()
+    {
+        CreateColor(DiceColor.Default);
+        CreateColor(DiceColor.Color4);
+        CreateColor(DiceColor.Color3);
+        CreateColor(DiceColor.Color2);
+        CreateColor(DiceColor.Color1);
+        CreateColor(DiceColor.Color0);
+    }
+
+    private void CreateColor(DiceColor diceColor)
+    {
+        GameObject colorImage = Instantiate(_colorImagePrefab, transform);
+        _colorImages[diceColor] = colorImage.GetComponent<ColorPaletteCustomPresetImage>();
+        if (_colorImages[diceColor] == null)
+        {
+            Debug.LogError("No ColorPaletteCustomPresetImage script was found on the prefab");
+            return;
+        }
+        _colorImages[diceColor].SetColor(MaterialManager.Instance.GetMaterial(diceColor).color);
+        _colorImages[diceColor].SetColorPicker(_colorPicker);
+    }
+
+    private void SelectButtonClicked()
+    {
+        GetColorPalette();
+        MaterialManager.Instance.SetColorPalette(_colorPalette);
+    }
+
+    private void GetColorPalette()
+    {
+        foreach(var colorImage in _colorImages)
+        {
+            SetColor(colorImage.Key, colorImage.Value.GetColor());
+        }
+    }
+
+    private void SetColor(DiceColor diceColor, Color color)
+    {
+        switch(diceColor)
+        {
+            case DiceColor.Default:
+                _colorPalette.ColorDefault = color;
+                break;
+            case DiceColor.Color4:
+                _colorPalette.Color4 = color;
+                break;
+            case DiceColor.Color3:
+                _colorPalette.Color3 = color;
+                break;
+            case DiceColor.Color2:
+                _colorPalette.Color2 = color;
+                break;
+            case DiceColor.Color1:
+                _colorPalette.Color1 = color;
+                break;
+            case DiceColor.Color0:
+                _colorPalette.Color0 = color;
+                break;
+        }
+    }
+}

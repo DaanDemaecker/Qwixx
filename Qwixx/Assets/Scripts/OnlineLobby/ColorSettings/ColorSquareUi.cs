@@ -89,6 +89,20 @@ public class ColorSquareUi : MonoBehaviour, IPointerDownHandler, IPointerUpHandl
         UpdatePointerPos(eventData.position);
     }
 
+    public void SetColor(Color newColor)
+    {
+        Color.RGBToHSV(newColor, out float hue, out float saturation, out float value);
+        _value = value;
+        _saturation = saturation;
+        Vector3[] corners = new Vector3[4];
+        _rectTransform.GetWorldCorners(corners);
+        Vector3 topLeftCorner = corners[0];
+        Vector2 newPos = new Vector2(topLeftCorner.x + _value * _rectTransform.rect.width, topLeftCorner.y + _saturation * _rectTransform.rect.height);
+        _indicatorTransform.position = newPos;
+
+        SetHue(hue);
+    }
+
     private void UpdatePointerPos(Vector2 absolutePos)
     {
         Vector3[] corners = new Vector3[4];
