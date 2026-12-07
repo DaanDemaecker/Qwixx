@@ -13,6 +13,9 @@ public class ColorPickerUI : MonoBehaviour
     [SerializeField]
     private Image _finalColorImage = null;
 
+    [SerializeField]
+    private Button _closeButton = null;
+
     private float _hue = 0;
     private float _value = 1;
     private float _saturation = 1;
@@ -47,6 +50,11 @@ public class ColorPickerUI : MonoBehaviour
         {
             Debug.LogError("No color square was set");
         }
+
+        if(_closeButton == null)
+        {
+            Debug.LogError("No close button was set");
+        }
     }
 
     private void OnEnable()
@@ -55,6 +63,8 @@ public class ColorPickerUI : MonoBehaviour
 
         _colorSquare.OnValueChangedEvent.AddListener(OnValueChanged);
         _colorSquare.OnSaturationChangedEvent.AddListener(OnSaturationChanged);
+
+        _closeButton.onClick.AddListener(Deactivate);
     }
 
     private void OnDisable()
@@ -63,6 +73,8 @@ public class ColorPickerUI : MonoBehaviour
 
         _colorSquare.OnValueChangedEvent.RemoveListener(OnValueChanged);
         _colorSquare.OnSaturationChangedEvent.RemoveListener(OnSaturationChanged);
+
+        _closeButton.onClick.RemoveListener(Deactivate);
     }
 
     private void OnHueChanged(float newHue)
@@ -102,5 +114,10 @@ public class ColorPickerUI : MonoBehaviour
         _hueSlider.SetHue(_hue);
         _colorSquare.SetColor(color);
         SetColor();
+    }
+
+    public void Deactivate()
+    {
+        gameObject.SetActive(false);
     }
 }
