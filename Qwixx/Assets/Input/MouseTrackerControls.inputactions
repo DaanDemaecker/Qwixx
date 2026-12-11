@@ -1,9 +1,9 @@
 {
     "version": 1,
-    "name": "MainMenuControls",
+    "name": "MouseTrackerControls",
     "maps": [
         {
-            "name": "MainMenu",
+            "name": "MouseTracker",
             "id": "77dba2b6-7dbd-435b-bca8-0e7ab7601ebe",
             "actions": [
                 {
@@ -12,7 +12,16 @@
                     "id": "411e3b53-0dfd-430b-8b90-b0043f26ea35",
                     "expectedControlType": "",
                     "processors": "",
-                    "interactions": "",
+                    "interactions": "Press",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Release",
+                    "type": "Button",
+                    "id": "91c94fc4-6d34-4098-a955-7e867dde2030",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "Press(behavior=1)",
                     "initialStateCheck": false
                 },
                 {
@@ -45,6 +54,28 @@
                     "processors": "",
                     "groups": "",
                     "action": "Click",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "69e48501-1d1d-4daf-8198-f48de7109408",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Release",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "13951fbc-b4d4-4cb8-af04-b7cb198ef38f",
+                    "path": "<Touchscreen>/Press",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Release",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

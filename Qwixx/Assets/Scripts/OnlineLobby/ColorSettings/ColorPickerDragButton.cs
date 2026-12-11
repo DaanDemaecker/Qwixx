@@ -2,7 +2,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class ColorPickerDragButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IPointerMoveHandler
+public class ColorPickerDragButton : MonoBehaviour, IPointerDownHandler
 {
     [SerializeField]
     private RectTransform _mainTransform = null;
@@ -18,23 +18,47 @@ public class ColorPickerDragButton : MonoBehaviour, IPointerDownHandler, IPointe
 
     }
 
+
+    private void OnEnable()
+    {
+        MouseTracker.Instance.OnMouseMovedEvent.AddListener(OnPointerMove);
+        MouseTracker.Instance.OnReleasedEvent.AddListener(OnPointerUp);
+    }
+
+    private void OnDisable()
+    {
+        MouseTracker.Instance.OnMouseMovedEvent.RemoveListener(OnPointerMove);
+        MouseTracker.Instance.OnReleasedEvent.RemoveListener(OnPointerUp);
+    }
+
     public void OnPointerDown(PointerEventData eventData)
     {
         _isDragging = true;
     }
 
-    public void OnPointerMove(PointerEventData eventData)
+    public void OnPointerMove(Vector2 newPos)
     {
         if (_isDragging)
         {
-            _mainTransform.Translate(eventData.delta);
+            _mainTransform.position = GetNewPos(newPos);
+
             ClampToWindow();
         }
     }
 
-    public void OnPointerUp(PointerEventData eventData)
+    public void OnPointerUp()
     {
         _isDragging = false;
+    }
+
+    private Vector2 GetNewPos(Vector2 newPos)
+    {
+        Vector2 difference = Vector2.zero;
+
+        difference = transform.position - _mainTransform.position;
+
+
+        return newPos - difference;
     }
 
     private void ClampToWindow()
@@ -57,27 +81,6 @@ public class ColorPickerDragButton : MonoBehaviour, IPointerDownHandler, IPointe
         newPos.y = Mathf.Clamp(newPos.y, margin, Screen.height - height - margin);
         
         _mainTransform.position = newPos;
-
-
-       //if (_mainTransform.position.x < width + margin)
-       //{
-       //    _mainTransform.position = new Vector3(width + margin, _mainTransform.position.y, _mainTransform.position.z);
-       //}
-       //
-       //if(_mainTransform.position.y < margin)
-       //{
-       //    _mainTransform.position = new Vector3(_mainTransform.position.x, margin, _mainTransform.position.z);
-       //}
-       //
-       //if(_mainTransform.position.x > Screen.width - margin)
-       //{
-       //    _mainTransform.position = new Vector3(Screen.width - margin, _mainTransform.position.y, _mainTransform.position.z);
-       //}
-       //
-       //if (_mainTransform.position.y > Screen.height - height - margin)
-       //{
-       //    _mainTransform.position = new Vector3(_mainTransform.position.x, Screen.height - height - margin, _mainTransform.position.z);
-       //}
     }
 
     private void GetRectDimensions(Vector3[] corners, out float width, out float height)

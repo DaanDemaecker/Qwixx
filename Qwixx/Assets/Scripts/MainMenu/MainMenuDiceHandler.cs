@@ -9,8 +9,15 @@ public class MainMenuDiceHandler : MonoBehaviour
     [SerializeField]
     private float forceMagnitude = 50.0f;
 
-    public void OnClick(InputAction.CallbackContext context)
+    private void OnEnable()
     {
+        MouseTracker.Instance.OnClickEvent.AddListener(OnClick);
+    }
+
+    public void OnClick()
+    {
+        _screenPos = MouseTracker.Instance.MousePos;
+
         Vector3 pos = Camera.main.ScreenToWorldPoint(new Vector3(_screenPos.x, _screenPos.y, 1));
 
         Ray ray = new Ray
@@ -30,10 +37,5 @@ public class MainMenuDiceHandler : MonoBehaviour
                 dieComponent.Launch(direction, forceMagnitude, result.point);
             }
         }
-    }
-
-    public void OnPoint(InputAction.CallbackContext context)
-    {
-        _screenPos = context.ReadValue<Vector2>();
     }
 }
