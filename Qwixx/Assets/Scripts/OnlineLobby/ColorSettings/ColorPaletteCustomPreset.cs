@@ -16,6 +16,8 @@ public class ColorPaletteCustomPreset : MonoBehaviour
 
     private Dictionary<DiceColor, ColorPaletteCustomPresetImage> _colorImages = new Dictionary<DiceColor, ColorPaletteCustomPresetImage>();
 
+    private bool _isSelected = false;
+
     private void Start()
     {
         if (_colorImagePrefab == null)
@@ -59,14 +61,18 @@ public class ColorPaletteCustomPreset : MonoBehaviour
             Debug.LogError("No ColorPaletteCustomPresetImage script was found on the prefab");
             return;
         }
+        _colorImages[diceColor].DiceColor = diceColor;
         _colorImages[diceColor].SetColor(MaterialManager.Instance.GetMaterial(diceColor).color);
         _colorImages[diceColor].SetColorPicker(_colorPicker);
+        _colorImages[diceColor].ColorChangedEvent.AddListener(ColorChangedEvent);
     }
 
     private void SelectButtonClicked()
     {
         GetColorPalette();
         MaterialManager.Instance.SetColorPalette(_colorPalette);
+
+        _isSelected = true;
     }
 
     private void GetColorPalette()
@@ -75,6 +81,21 @@ public class ColorPaletteCustomPreset : MonoBehaviour
         {
             SetColor(colorImage.Key, colorImage.Value.GetColor());
         }
+    }
+
+    private void ColorChangedEvent(DiceColor diceColor, Color color)
+    {
+        SetColor(diceColor, color);
+        if(_isSelected)
+        {
+            MaterialManager.Instance.SetColorPalette(_colorPalette);
+        }
+    }
+
+    public void Disable()
+    {
+        _isSelected = false;
+        _colorPicker.Deactivate();
     }
 
     private void SetColor(DiceColor diceColor, Color color)

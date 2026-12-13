@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
 public class ColorPaletteCustomPresetImage : MonoBehaviour
@@ -10,6 +11,31 @@ public class ColorPaletteCustomPresetImage : MonoBehaviour
     private Button _editButton = null;
 
     private ColorPickerUI _colorPicker = null;
+
+    private DiceColor _diceColor = DiceColor.Default;
+    public DiceColor DiceColor
+    {
+        get
+        {
+            return _diceColor;
+        }
+
+        set
+        {
+            _diceColor = value;
+        }
+    }
+
+    private bool _isSelected = false;
+    public bool IsSelected
+    {
+        set
+        {
+            _isSelected = value;
+        }
+    }
+
+    public UnityEvent<DiceColor, Color> ColorChangedEvent = new();
 
     private void Start()
     {
@@ -38,6 +64,7 @@ public class ColorPaletteCustomPresetImage : MonoBehaviour
     public void SetColor(Color color)
     {
         _image.color = color;
+        ColorChangedEvent.Invoke(_diceColor, color);
     }
 
     public Color GetColor()

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using UnityEngine;
 
 public class ColorSettings : MonoBehaviour
@@ -47,8 +48,10 @@ public class ColorSettings : MonoBehaviour
     }
 
 
-    private void SetupColorPresets()
+    private async Task SetupColorPresets()
     {
+        List<ColorPalettePreset> presetObjectList = new();
+
         foreach (var palette in _colorPalettes)
         {
             var preset = Instantiate(_colorPresetPrefab, _colorPresetsParent.transform);
@@ -59,6 +62,8 @@ public class ColorSettings : MonoBehaviour
                 return;
             }
             presetScript.SetColorPalette(palette);
+
+            presetObjectList.Add(presetScript);
 
             _gridScaler.RowAmount = _colorPresetsParent.transform.childCount;
         }
@@ -71,6 +76,12 @@ public class ColorSettings : MonoBehaviour
             if(customPreset.TryGetComponent<ColorPaletteCustomPreset>(out var customPresetScript))
             {
                 customPresetScript.SetColorPicker(_colorPickerUI);
+
+                foreach (ColorPalettePreset preset in presetObjectList)
+                {
+                    preset.SelectedEvent.AddListener(customPresetScript.Disable);
+                }
+
             }
             else
             {

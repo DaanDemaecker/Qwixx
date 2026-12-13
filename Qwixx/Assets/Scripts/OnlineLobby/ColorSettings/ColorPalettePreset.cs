@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
 public class ColorPalettePreset : MonoBehaviour
@@ -10,6 +11,8 @@ public class ColorPalettePreset : MonoBehaviour
     private Button _selectButton = null;
 
     ColorPalette _colorPalette = null;
+
+    public UnityEvent SelectedEvent = new();
 
     private void Start()
     {
@@ -52,5 +55,6 @@ public class ColorPalettePreset : MonoBehaviour
     private void SelectButtonClicked()
     {
         MaterialManager.Instance.SetColorPalette(_colorPalette);
+        SelectedEvent.Invoke();
     }
 }
