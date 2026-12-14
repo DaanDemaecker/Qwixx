@@ -36,7 +36,7 @@ public class ColorPickerDragButton : MonoBehaviour, IPointerDownHandler
         _isDragging = true;
     }
 
-    public void OnPointerMove(Vector2 newPos)
+    public void OnPointerMove(Vector2 newPos, Vector2 delta)
     {
         if (_isDragging)
         {
@@ -70,9 +70,6 @@ public class ColorPickerDragButton : MonoBehaviour, IPointerDownHandler
 
         float width, height;
         GetRectDimensions(corners, out width, out height);
-
-
-        Debug.Log($"Position: {_mainTransform.position}, Dimensions: {width} x {height}");
 
 
         Vector3 newPos = _mainTransform.position;

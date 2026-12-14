@@ -29,7 +29,7 @@ public class MouseTracker : MonoBehaviour
 
     public UnityEvent OnReleasedEvent = new UnityEvent();
 
-    public UnityEvent<Vector2> OnMouseMovedEvent = new UnityEvent<Vector2>();
+    public UnityEvent<Vector2, Vector2> OnMouseMovedEvent = new UnityEvent<Vector2, Vector2>();
 
     private Vector2 _mousePos = Vector2.zero;
 
@@ -38,6 +38,15 @@ public class MouseTracker : MonoBehaviour
         get
         {
             return _mousePos;
+        }
+    }
+
+    private Vector2 _deltaMouse = Vector2.zero;
+    public Vector2 DeltaMouse
+    {
+        get
+        {
+            return _deltaMouse;
         }
     }
 
@@ -53,7 +62,9 @@ public class MouseTracker : MonoBehaviour
 
     public void OnPoint(InputAction.CallbackContext context)
     {
-        _mousePos = context.ReadValue<Vector2>();
-        OnMouseMovedEvent.Invoke(_mousePos);
+        Vector2 newMousePos = context.ReadValue<Vector2>();
+        _deltaMouse = newMousePos - _mousePos;
+        _mousePos = newMousePos;
+        OnMouseMovedEvent.Invoke(_mousePos, _deltaMouse);
     }
 }

@@ -4,7 +4,7 @@ using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class ColorSquareUi : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IPointerMoveHandler
+public class ColorSquareUi : MonoBehaviour, IPointerDownHandler
 {
     [SerializeField]
     private RectTransform _rectTransform = null;
@@ -45,6 +45,18 @@ public class ColorSquareUi : MonoBehaviour, IPointerDownHandler, IPointerUpHandl
         }
     }
 
+    private void OnEnable()
+    {
+        MouseTracker.Instance.OnMouseMovedEvent.AddListener(OnPointerMove);
+        MouseTracker.Instance.OnReleasedEvent.AddListener(OnPointerUp);
+    }
+
+    private void OnDisable()
+    {
+        MouseTracker.Instance.OnMouseMovedEvent.RemoveListener(OnPointerMove);
+        MouseTracker.Instance.OnReleasedEvent.RemoveListener(OnPointerUp);
+    }
+
     public void SetHue(float hue)
     {
         _squareImage.material.SetFloat(HUE_PROPERTY_NAME, hue);
@@ -75,18 +87,18 @@ public class ColorSquareUi : MonoBehaviour, IPointerDownHandler, IPointerUpHandl
         UpdatePointerPos(eventData.position);
     }
 
-    public void OnPointerUp(PointerEventData eventData)
+    public void OnPointerUp()
     {
         _isDragging = false;
     }
 
-    public void OnPointerMove(PointerEventData eventData)
+    public void OnPointerMove(Vector2 newPos, Vector2 delta)
     {
         if (!_isDragging)
             return;
 
 
-        UpdatePointerPos(eventData.position);
+        UpdatePointerPos(newPos);
     }
 
     public void SetColor(Color newColor)
@@ -110,22 +122,26 @@ public class ColorSquareUi : MonoBehaviour, IPointerDownHandler, IPointerUpHandl
 
         Vector3 topLeftCorner = corners[0];
 
+
+        float width, height;
+        GetRectDimensions(corners, out width, out height);
+
         if (absolutePos.x < topLeftCorner.x)
         {
             absolutePos.x = topLeftCorner.x;
         }
-        else if (absolutePos.x > topLeftCorner.x + _rectTransform.rect.width)
+        else if (absolutePos.x > topLeftCorner.x + width)
         {
-            absolutePos.x = topLeftCorner.x + _rectTransform.rect.width;
+            absolutePos.x = topLeftCorner.x + width;
         }
 
         if (absolutePos.y < topLeftCorner.y)
         {
             absolutePos.y = topLeftCorner.y;
         }
-        else if (absolutePos.y > topLeftCorner.y + _rectTransform.rect.height )
+        else if (absolutePos.y > topLeftCorner.y + height)
         {
-            absolutePos.y = topLeftCorner.y + _rectTransform.rect.height;
+            absolutePos.y = topLeftCorner.y + height;
         }
 
 
@@ -144,5 +160,19 @@ public class ColorSquareUi : MonoBehaviour, IPointerDownHandler, IPointerUpHandl
         }
 
         _indicatorTransform.position = absolutePos;
+    }
+
+    private void GetRectDimensions(Vector3[] corners, out float width, out float height)
+    {
+        if (corners.Length != 4)
+        {
+            Debug.LogError("Corners array must have a length of 4");
+            width = 0;
+            height = 0;
+            return;
+        }
+
+        height = Mathf.Abs(corners[1].y - corners[0].y);
+        width = Mathf.Abs(corners[1].x - corners[2].x);
     }
 }
