@@ -62,18 +62,16 @@ public class ColorSquareUi : MonoBehaviour, IPointerDownHandler
         _squareImage.material.SetFloat(HUE_PROPERTY_NAME, hue);
     }
 
-    private Vector2 GetRelativePos(Vector2 worldPos)
+    private Vector2 GetRelativePos(Vector2 worldPos, float width, float height)
     {
         Vector2 pos = Vector2.zero;
 
         Vector3[] corners = new Vector3[4];
         _rectTransform.GetWorldCorners(corners);
 
-        Vector3 topLeftCorner = corners[0];
-        float width = _rectTransform.rect.width;
-        float height = _rectTransform.rect.height;
+        Vector3 bottomLeftCorner = corners[0];
 
-        Vector2 distanceToCorner = worldPos - new Vector2(topLeftCorner.x, topLeftCorner.y);
+        Vector2 distanceToCorner = worldPos - new Vector2(bottomLeftCorner.x, bottomLeftCorner.y);
 
         pos.x = distanceToCorner.x / width;
         pos.y = distanceToCorner.y / height;
@@ -126,26 +124,10 @@ public class ColorSquareUi : MonoBehaviour, IPointerDownHandler
         float width, height;
         GetRectDimensions(corners, out width, out height);
 
-        if (absolutePos.x < topLeftCorner.x)
-        {
-            absolutePos.x = topLeftCorner.x;
-        }
-        else if (absolutePos.x > topLeftCorner.x + width)
-        {
-            absolutePos.x = topLeftCorner.x + width;
-        }
+        absolutePos.x = Mathf.Clamp(absolutePos.x, topLeftCorner.x, topLeftCorner.x + width);
+        absolutePos.y = Mathf.Clamp(absolutePos.y, topLeftCorner.y, topLeftCorner.y + height);
 
-        if (absolutePos.y < topLeftCorner.y)
-        {
-            absolutePos.y = topLeftCorner.y;
-        }
-        else if (absolutePos.y > topLeftCorner.y + height)
-        {
-            absolutePos.y = topLeftCorner.y + height;
-        }
-
-
-        Vector2 relativePos = GetRelativePos(absolutePos);
+        Vector2 relativePos = GetRelativePos(absolutePos, width, height);
 
         if (_value != relativePos.x)
         {
