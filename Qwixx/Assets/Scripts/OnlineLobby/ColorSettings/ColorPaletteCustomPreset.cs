@@ -70,7 +70,7 @@ public class ColorPaletteCustomPreset : MonoBehaviour
     private void SelectButtonClicked()
     {
         GetColorPalette();
-        MaterialManager.Instance.SetColorPalette(_colorPalette);
+        MaterialManager.Instance.SetColorPaletteOnline(_colorPalette);
 
         _isSelected = true;
     }
@@ -88,7 +88,7 @@ public class ColorPaletteCustomPreset : MonoBehaviour
         SetColor(diceColor, color);
         if(_isSelected)
         {
-            MaterialManager.Instance.SetColorPalette(_colorPalette);
+            MaterialManager.Instance.SetColorPaletteOnline(_colorPalette);
         }
     }
 

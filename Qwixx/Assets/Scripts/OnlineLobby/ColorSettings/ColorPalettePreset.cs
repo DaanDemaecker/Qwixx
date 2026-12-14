@@ -54,7 +54,7 @@ public class ColorPalettePreset : MonoBehaviour
 
     private void SelectButtonClicked()
     {
-        MaterialManager.Instance.SetColorPalette(_colorPalette);
+        MaterialManager.Instance.SetColorPaletteOnline(_colorPalette);
         SelectedEvent.Invoke();
     }
 }

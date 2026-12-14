@@ -48,7 +48,7 @@ public class ColorSettings : MonoBehaviour
     }
 
 
-    private async Task SetupColorPresets()
+    private void SetupColorPresets()
     {
         List<ColorPalettePreset> presetObjectList = new();
 
