@@ -52,7 +52,11 @@ public class MouseTracker : MonoBehaviour
 
     public void OnClick(InputAction.CallbackContext context)
     {
-        OnClickEvent.Invoke();
+        if(context.performed)
+        {
+            Debug.Log("Mousetracker: OnClick");
+            OnClickEvent.Invoke();
+        }
     }
 
     public void OnReleased(InputAction.CallbackContext context)
