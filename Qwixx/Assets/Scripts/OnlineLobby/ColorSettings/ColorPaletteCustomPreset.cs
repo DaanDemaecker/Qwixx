@@ -1,8 +1,9 @@
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class ColorPaletteCustomPreset : MonoBehaviour
+public class ColorPaletteCustomPreset : ColorPalettePresetBase
 {
     [SerializeField]
     private GameObject _colorImagePrefab = null;
@@ -10,16 +11,16 @@ public class ColorPaletteCustomPreset : MonoBehaviour
     [SerializeField]
     private Button _selectButton = null;
 
-    ColorPalette _colorPalette;
-
     private ColorPickerUI _colorPicker = null;
 
     private Dictionary<DiceColor, ColorPaletteCustomPresetImage> _colorImages = new Dictionary<DiceColor, ColorPaletteCustomPresetImage>();
 
     private bool _isSelected = false;
 
-    private void Start()
+    private new void Start()
     {
+        base.Start();
+
         if (_colorImagePrefab == null)
         {
             Debug.LogError("No color image prefab was asigned");
@@ -67,20 +68,19 @@ public class ColorPaletteCustomPreset : MonoBehaviour
         _colorImages[diceColor].ColorChangedEvent.AddListener(ColorChangedEvent);
     }
 
-    private void SelectButtonClicked()
+    protected override void Enable()
     {
-        GetColorPalette();
-        MaterialManager.Instance.SetColorPaletteOnline(_colorPalette);
-
         _isSelected = true;
     }
 
-    private void GetColorPalette()
+    protected override ColorPalette GetColorPalette()
     {
         foreach(var colorImage in _colorImages)
         {
             SetColor(colorImage.Key, colorImage.Value.GetColor());
         }
+
+        return _colorPalette;
     }
 
     private void ColorChangedEvent(DiceColor diceColor, Color color)
@@ -92,7 +92,7 @@ public class ColorPaletteCustomPreset : MonoBehaviour
         }
     }
 
-    public void Disable()
+    protected override void Disable()
     {
         _isSelected = false;
         _colorPicker.Deactivate();

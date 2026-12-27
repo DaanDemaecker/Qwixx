@@ -7,6 +7,9 @@ public class LobbySettings : MonoBehaviour
     [SerializeField]
     private GameObject _settingsContainer = null;
 
+    [SerializeField]
+    private GameObject _colorPicker = null;
+
     [Header("Button")]
     [SerializeField]
     private Button _settingsButton = null;
@@ -28,7 +31,12 @@ public class LobbySettings : MonoBehaviour
             Debug.LogError("No settings container was asigned");
         }
 
-        if(_settingsButton == null)
+        if(_colorPicker == null)
+        {
+            Debug.LogError("No color picker was asigned");
+        }
+
+        if (_settingsButton == null)
         {
             Debug.LogError("No settings button was asigned");
         }
@@ -65,25 +73,18 @@ public class LobbySettings : MonoBehaviour
 
     private void SettingsButtonClicked()
     {
-        if(_settingsContainer.activeInHierarchy)
-        {
-            CloseSettings();
-        }
-        else
-        {
-            OpenSettings();
-        }
+        SetSettings(!_settingsContainer.activeInHierarchy);
     }
 
-    private void OpenSettings()
+    private void SetSettings(bool active)
     {
-        _settingsContainer.SetActive(true);
-        _settingsButtonImage.sprite = _closeSettingsSprite;
+        _settingsContainer.SetActive(active);
+        _settingsButtonImage.sprite = active ? _closeSettingsSprite : _openSettingsSprite;
+        _colorPicker.SetActive(false);
     }
 
     private void CloseSettings()
     {
-        _settingsContainer.SetActive(false);
-        _settingsButtonImage.sprite = _openSettingsSprite;
+       SetSettings(false);
     }
 }

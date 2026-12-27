@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class ColorPalettePreset : MonoBehaviour
+public class ColorPalettePreset : ColorPalettePresetBase
 {
     [SerializeField]
     private GameObject _colorImagePrefab = null;
@@ -10,12 +10,10 @@ public class ColorPalettePreset : MonoBehaviour
     [SerializeField]
     private Button _selectButton = null;
 
-    ColorPalette _colorPalette = null;
-
-    public UnityEvent SelectedEvent = new();
-
-    private void Start()
+    private new void Start()
     {
+        base.Start();
+
         if (_colorImagePrefab == null)
         {
             Debug.LogError("No color image prefab was asigned");
@@ -52,9 +50,5 @@ public class ColorPalettePreset : MonoBehaviour
         colorImageScript.SetColor(color);
     }
 
-    private void SelectButtonClicked()
-    {
-        MaterialManager.Instance.SetColorPaletteOnline(_colorPalette);
-        SelectedEvent.Invoke();
-    }
+    
 }

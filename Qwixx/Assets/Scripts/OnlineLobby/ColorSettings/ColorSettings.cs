@@ -22,6 +22,9 @@ public class ColorSettings : MonoBehaviour
     [SerializeField]
     private ColorPickerUI _colorPickerUI = null;
 
+
+
+    private List<ColorPalettePresetBase> _colorPresetObjects = new();
     private void Start()
     {
         if (_colorPresetPrefab == null)
@@ -50,8 +53,6 @@ public class ColorSettings : MonoBehaviour
 
     private void SetupColorPresets()
     {
-        List<ColorPalettePreset> presetObjectList = new();
-
         foreach (var palette in _colorPalettes)
         {
             var preset = Instantiate(_colorPresetPrefab, _colorPresetsParent.transform);
@@ -63,7 +64,7 @@ public class ColorSettings : MonoBehaviour
             }
             presetScript.SetColorPalette(palette);
 
-            presetObjectList.Add(presetScript);
+            _colorPresetObjects.Add(presetScript);
 
             _gridScaler.RowAmount = _colorPresetsParent.transform.childCount;
         }
@@ -77,15 +78,37 @@ public class ColorSettings : MonoBehaviour
             {
                 customPresetScript.SetColorPicker(_colorPickerUI);
 
-                foreach (ColorPalettePreset preset in presetObjectList)
-                {
-                    preset.SelectedEvent.AddListener(customPresetScript.Disable);
-                }
+                _colorPresetObjects.Add(customPresetScript);
 
             }
             else
             {
                 Debug.LogError("Custom preset prefab has no ColorPaletteCustomPreset script attached");
+            }
+        }
+
+        foreach(var preset in _colorPresetObjects)
+        {
+            preset.SelectedEvent.AddListener(OnPresetSelected);
+        }
+
+        if(_colorPresetObjects.Count > 0)
+        {
+            _colorPresetObjects[0].Select();
+        }
+    }
+
+    private void OnPresetSelected(ColorPalettePresetBase preset)
+    {
+        foreach (var otherPreset in _colorPresetObjects)
+        {
+            if (otherPreset != preset)
+            {
+                otherPreset.Deselect();
+            }
+            else
+            {
+                otherPreset.Select();
             }
         }
     }
