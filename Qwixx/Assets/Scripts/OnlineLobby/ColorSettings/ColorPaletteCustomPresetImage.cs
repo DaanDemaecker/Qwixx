@@ -37,6 +37,13 @@ public class ColorPaletteCustomPresetImage : MonoBehaviour
 
     public UnityEvent<DiceColor, Color> ColorChangedEvent = new();
 
+    private ColorPalettePresetBase _parent = null;
+
+    public void SetParent(ColorPalettePresetBase parent)
+    {
+        _parent = parent;
+    }
+
     private void Start()
     {
         if (_image == null)
@@ -87,6 +94,8 @@ public class ColorPaletteCustomPresetImage : MonoBehaviour
         _colorPicker.Activate(_image.color);
 
         _colorPicker.ColorChangedEvent.AddListener(OnColorChanged);
+
+        _parent.SelectButtonClicked();
     }
 
     private void OnColorChanged(Color newColor)

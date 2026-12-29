@@ -32,8 +32,16 @@ public class ColorPaletteCustomPreset : ColorPalettePresetBase
         }
 
         _colorPalette = ScriptableObject.CreateInstance<ColorPalette>();
+    }
 
+    private void OnEnable()
+    {
         _selectButton.onClick.AddListener(SelectButtonClicked);
+    }
+
+    private void OnDisable()
+    {
+        _selectButton.onClick.RemoveListener(SelectButtonClicked);
     }
 
     public void SetColorPicker(ColorPickerUI colorPicker)
@@ -66,6 +74,7 @@ public class ColorPaletteCustomPreset : ColorPalettePresetBase
         _colorImages[diceColor].SetColor(MaterialManager.Instance.GetMaterial(diceColor).color);
         _colorImages[diceColor].SetColorPicker(_colorPicker);
         _colorImages[diceColor].ColorChangedEvent.AddListener(ColorChangedEvent);
+        _colorImages[diceColor].SetParent(this);
     }
 
     protected override void Enable()

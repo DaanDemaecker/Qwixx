@@ -5,7 +5,14 @@ using UnityEngine.UI;
 public class ColorPalettePresetBase : MonoBehaviour
 {
     [SerializeField]
-    private Outline _outline = null;
+    private Image _background = null;
+
+    [SerializeField]
+    private Color _selectedColor = Color.green;
+
+    [SerializeField]
+    private Color _unSelectedColor = Color.red;
+
 
     protected ColorPalette _colorPalette = null;
 
@@ -13,22 +20,22 @@ public class ColorPalettePresetBase : MonoBehaviour
 
     public void Start()
     {
-        if (_outline == null)
+        if (_background == null)
         {
-            Debug.LogError("No outline was asigned");
+            Debug.LogError("No background was assigned");
         }
 
     }
 
     public void Deselect()
     {
-        _outline.enabled = false;
+        _background.color = _unSelectedColor;
         Disable();
     }
 
     public void Select()
     {
-        _outline.enabled = true;
+        _background.color = _selectedColor;
         Enable();
         SelectPalette();
     }
@@ -53,7 +60,7 @@ public class ColorPalettePresetBase : MonoBehaviour
 
     }
 
-    protected void SelectButtonClicked()
+    public void SelectButtonClicked()
     {
         SelectedEvent.Invoke(this);
     }
